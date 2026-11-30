@@ -2,9 +2,9 @@
 
 The behaviour half of the Quadron MCP connector for Claude Code: a skill that tells Claude
 when to read the person's Quadron record and what it may write to it, and three context-only
-hooks (SessionStart, UserPromptSubmit, PostToolUse) that repeat those rules as reminders. Since
-0.3.0 the plugin also registers the connector URL through its `.mcp.json`; signing in is done
-once through `/mcp`. The CLI's own SessionStart hook, which lists the person's projects,
+hooks (SessionStart, UserPromptSubmit, PostToolUse) that repeat those rules as reminders. The
+plugin also registers the connector URL through its `.mcp.json`; signing in is done once
+through `/mcp`. The CLI's own SessionStart hook, which lists the person's projects,
 lives in `cli/` of this repository.
 
 ## Layout
@@ -68,7 +68,7 @@ Sign in once through `/mcp` inside Claude Code. The hooks still add their remind
 `main` is the released line: an install from this repository follows its default branch. Every
 behaviour change bumps `version` in `.claude-plugin/plugin.json`, and each release gets the tag
 `plugin-v<version>` on its merge commit. Tags currently lag the version: the only tag is
-`plugin-v0.1.0`, while `main` is 0.3.0, until the next release run. For a fixed copy, add the
+`plugin-v0.1.0`, while `main` is 0.2.3, until the next release run. For a fixed copy, add the
 marketplace with a release tag as its ref; updates then follow that ref.
 
 ## What is deliberately not here
