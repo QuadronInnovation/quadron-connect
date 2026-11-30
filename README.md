@@ -14,12 +14,11 @@ Connect AI clients to your Quadron record over the Quadron MCP connector (`https
 ```
 claude plugin marketplace add QuadronInnovation/quadron-connect
 claude plugin install quadron@quadron-marketplace
-claude mcp add --transport http quadron --scope user https://mcp.quadron.tech/mcp
 ```
 
-User scope matches `npx @quadron/connect`: the plugin's hooks run in every project, so the server is registered where they run.
+The plugin brings the MCP connector (`https://mcp.quadron.tech/mcp`) with it; there is no separate `claude mcp add` step. If you added a user-scope `quadron` server by hand at the same URL, you can keep it (it takes precedence, as Claude Code de-duplicates servers by endpoint) or remove it with `claude mcp remove quadron -s user`.
 
-Sign in through `/mcp` inside Claude Code. The hooks still add their reminders; with no `quad_*` tool the skill says Quadron is not connected.
+Sign in once through `/mcp` inside Claude Code. The hooks still add their reminders; with no `quad_*` tool the skill says Quadron is not connected.
 
 ## Rules for this repository
 
