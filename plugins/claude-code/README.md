@@ -52,7 +52,9 @@ claude plugin install quadron@quadron-marketplace
 
 The plugin brings the MCP connector with it: `.mcp.json` at the plugin root starts the
 `quadron` server (`https://mcp.quadron.tech/mcp`) wherever the plugin is enabled, so there is no
-separate `claude mcp add` step. Its tools are named `mcp__plugin_quadron_quadron__<tool>`.
+separate `claude mcp add` step. Its tools are named `mcp__plugin_quadron_quadron__<tool>`
+(or `mcp__quadron__<tool>` if you keep a user-scope `quadron` server at the same URL, which
+takes precedence).
 
 If you added a user-scope `quadron` server by hand at the same URL, you can keep it (it takes
 precedence, as Claude Code de-duplicates servers by endpoint) or remove it with
