@@ -78,6 +78,8 @@ marketplace with a release tag as its ref; updates then follow that ref.
   `quad_commit`, both with text the person approves.
 - No other server, header or credential in `.mcp.json`. It carries only the production
   connector URL; sign-in is OAuth through `/mcp`, and nothing secret is stored in the plugin.
+  The connector URL in `.mcp.json` is the MCP server owner's choice and may change before
+  release.
 - No `remember`/`forget`-style tool names. The Quadron server exposes `quad_commit`,
   `quad_create`, `quad_context`, `quad_recall`, `quad_search` and `quad_read` to every client;
   the rest appear where the server turns them on.
