@@ -1,6 +1,6 @@
 # quadron-connect
 
-Connect AI clients to your Quadron record over the Quadron MCP connector (`https://mcp.quadron.tech/mcp`).
+Connect AI clients to your Quadron record over the Quadron MCP connector (`https://app.quadron.tech/api/mcp`).
 
 | Path | What it is |
 |---|---|
@@ -14,7 +14,7 @@ Connect AI clients to your Quadron record over the Quadron MCP connector (`https
 ```
 claude plugin marketplace add QuadronInnovation/quadron-connect
 claude plugin install quadron@quadron-marketplace
-claude mcp add --transport http quadron --scope user https://mcp.quadron.tech/mcp
+claude mcp add --transport http quadron --scope user https://app.quadron.tech/api/mcp
 ```
 
 User scope matches `npx @quadron/connect`: the plugin's hooks run in every project, so the server is registered where they run.

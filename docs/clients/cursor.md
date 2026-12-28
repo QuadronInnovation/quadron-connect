@@ -18,7 +18,7 @@ With the connector URL the [repository README](../../README.md) names, the setti
 {
   "mcpServers": {
     "quadron": {
-      "url": "https://mcp.quadron.tech/mcp"
+      "url": "https://app.quadron.tech/api/mcp"
     }
   }
 }
