@@ -16,7 +16,7 @@ With the connector URL the [repository README](../../README.md) names, the setti
 
 ```toml
 [mcp_servers.quadron]
-url = "https://mcp.quadron.tech/mcp"
+url = "https://app.quadron.tech/api/mcp"
 ```
 
 The screen also shows a `targets:` line, and a warning if your copy is pointed away from production. Neither is part of the settings.

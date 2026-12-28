@@ -53,7 +53,7 @@ Then connect the record. User scope matches `npx @quadron/connect`: the plugin's
 every project, so the server is registered where they run.
 
 ```
-claude mcp add --transport http quadron --scope user https://mcp.quadron.tech/mcp
+claude mcp add --transport http quadron --scope user https://app.quadron.tech/api/mcp
 ```
 
 Sign in through `/mcp` inside Claude Code. The hooks still add their reminders; with no

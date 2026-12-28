@@ -17,7 +17,7 @@ This only prints. It writes nothing. Keep the `config` argument: the bare comman
 With the connector URL the [repository README](../../README.md) names, the output is:
 
 ```
-https://mcp.quadron.tech/mcp
+https://app.quadron.tech/api/mcp
 ```
 
 The screen also shows a warning if your copy is pointed away from production. That is not part of the URL.

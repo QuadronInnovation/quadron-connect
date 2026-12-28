@@ -31,7 +31,7 @@ These two clients are new. If your installed version reports an unknown client, 
 With the connector URL the [repository README](../../README.md) names, `config gemini` prints the URL to type into the Gemini app:
 
 ```
-https://mcp.quadron.tech/mcp
+https://app.quadron.tech/api/mcp
 ```
 
 and `config antigravity` prints the settings for Antigravity's file (the Gemini CLI form below is typed by hand):
@@ -40,7 +40,7 @@ and `config antigravity` prints the settings for Antigravity's file (the Gemini 
 {
   "mcpServers": {
     "quadron": {
-      "serverUrl": "https://mcp.quadron.tech/mcp"
+      "serverUrl": "https://app.quadron.tech/api/mcp"
     }
   }
 }
@@ -72,7 +72,7 @@ The [Antigravity MCP docs](https://antigravity.google/docs/mcp.md), read 2026-11
 {
   "mcpServers": {
     "quadron": {
-      "serverUrl": "https://mcp.quadron.tech/mcp"
+      "serverUrl": "https://app.quadron.tech/api/mcp"
     }
   }
 }
@@ -88,7 +88,7 @@ The [Gemini CLI MCP docs](https://geminicli.com/docs/tools/mcp-server/), read 20
 {
   "mcpServers": {
     "quadron": {
-      "httpUrl": "https://mcp.quadron.tech/mcp"
+      "httpUrl": "https://app.quadron.tech/api/mcp"
     }
   }
 }
