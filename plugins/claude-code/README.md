@@ -3,8 +3,8 @@
 The behaviour half of the Quadron MCP connector for Claude Code: a skill that tells Claude
 when to read the person's Quadron record and what it may write to it, and three context-only
 hooks (SessionStart, UserPromptSubmit, PostToolUse) that repeat those rules as reminders. The
-transport half (registering the connector URL and signing in) stays with `claude mcp add` or
-`npx @quadron/connect`; the CLI's own SessionStart hook, which lists the person's projects,
+plugin also registers the connector URL through its `.mcp.json`; signing in is done once
+through `/mcp`. The CLI's own SessionStart hook, which lists the person's projects,
 lives in `cli/` of this repository.
 
 ## Layout
@@ -12,6 +12,7 @@ lives in `cli/` of this repository.
 ```
 plugins/claude-code/
 ├── .claude-plugin/plugin.json   # name, version, description
+├── .mcp.json                    # the Quadron MCP connector (HTTP, production URL)
 ├── routing/save-routing.json    # snapshot of the server's save-routing sentence
 ├── skills/quadron/SKILL.md      # when to recall, what may be captured
 ├── hooks/
@@ -49,14 +50,17 @@ claude plugin marketplace add QuadronInnovation/quadron-connect
 claude plugin install quadron@quadron-marketplace
 ```
 
-Then connect the record. User scope matches `npx @quadron/connect`: the plugin's hooks run in
-every project, so the server is registered where they run.
+The plugin brings the MCP connector with it: `.mcp.json` at the plugin root starts the
+`quadron` server (`https://mcp.quadron.tech/mcp`) wherever the plugin is enabled, so there is no
+separate `claude mcp add` step. Its tools are named `mcp__plugin_quadron_quadron__<tool>`
+(or `mcp__quadron__<tool>` if you keep a user-scope `quadron` server at the same URL, which
+takes precedence).
 
-```
-claude mcp add --transport http quadron --scope user https://mcp.quadron.tech/mcp
-```
+If you added a user-scope `quadron` server by hand at the same URL, you can keep it (it takes
+precedence, as Claude Code de-duplicates servers by endpoint) or remove it with
+`claude mcp remove quadron -s user`.
 
-Sign in through `/mcp` inside Claude Code. The hooks still add their reminders; with no
+Sign in once through `/mcp` inside Claude Code. The hooks still add their reminders; with no
 `quad_*` tool the skill says Quadron is not connected.
 
 ## Release
@@ -74,9 +78,10 @@ marketplace with a release tag as its ref; updates then follow that ref.
   "Capture — removed before merge"). Capture goes through the skill: a judgment the person
   states goes to `future_you_capture` where the server lists it, other material to
   `quad_commit`, both with text the person approves.
-- No bundled `.mcp.json`. Which URL a published plugin should carry (production
-  `mcp.quadron.tech`) and whether the plugin or `quadron-connect` owns registration is an open
-  decision for the MCP owner.
+- No other server, header or credential in `.mcp.json`. It carries only the production
+  connector URL; sign-in is OAuth through `/mcp`, and nothing secret is stored in the plugin.
+  The connector URL in `.mcp.json` is the MCP server owner's choice and may change before
+  release.
 - No `remember`/`forget`-style tool names. The Quadron server exposes `quad_commit`,
   `quad_create`, `quad_context`, `quad_recall`, `quad_search` and `quad_read` to every client;
   the rest appear where the server turns them on.
